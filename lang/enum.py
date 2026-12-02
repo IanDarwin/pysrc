@@ -1,4 +1,7 @@
+#!/usr/bin/env python3
+
 from enum import Enum
+
 class Worker(Enum):
 	MGR = 1
 	SUPT = 2
