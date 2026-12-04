@@ -7,6 +7,8 @@ def foo(x:float) -> str:
 print(foo(123.45))
 
 print(foo(123))
+print(type(foo(456)))
 
 # But python does not enforce type checking (as usual for Python), unlike most langs.
+# And str(string) just returns the string harmlessly.
 print(foo("A string"))

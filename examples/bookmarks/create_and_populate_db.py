@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# create and populate the database.
+# create and populate the database, reading https: links
+# from Ian's teachnotes.txt
 # The SQL is complicated by the need to be idempotent since
 # we update the text file from time to time and want to
 # "sync" that into the database when it changes.
@@ -41,13 +42,9 @@ with connect(connString) as conn:
 	cur.execute(sql_create_bookmarks)
 
 	try:
-		ifile = open(filename)
-	except FileNotFoundError:
-		print('Failed to open', filename)
-		sys.exit(1)
-	else:
-		cur.execute(f"DELETE FROM bookmark WHERE topic_id = '{topic_python}'")	# start fresh
-		with ifile:
+		with open(filename) as ifile:
+			# Don't clear existing until db and textfile both opened!
+			cur.execute(f"DELETE FROM bookmark WHERE topic_id = '{topic_python}'")	# start fresh
 			for line in ifile:
 				if line.startswith("https:"):
 					s = line[:-1].split(' ', 1)
@@ -60,4 +57,6 @@ with connect(connString) as conn:
 						cur.execute(sql)
 					except Exception as ex:
 						print(f"Insert failed on {url} - {ex}")
-print("Insertions All Done")
+			print("Insertions All Done")
+	except FileNotFoundError:
+		print('Failed to open', filename)
