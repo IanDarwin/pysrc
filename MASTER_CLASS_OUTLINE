@@ -1,4 +1,4 @@
-62	cd $ps
+cd $ps
 more starting/*
 ls io
 vi io-pathlib/categorize_files_by_ext.py 
@@ -28,6 +28,8 @@ ls ai
     demo ai/lang-chain.txt, more if working & time
 
 ls www
+
+examples/bookmarks
 
 ls decorators
 
