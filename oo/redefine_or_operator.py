@@ -6,9 +6,8 @@ class x:
     self.name = name;
 
   def __or__(self, other):
-    print(self.name + "<-->" + other.name)
+    return(self.name + "<-->" + other.name)
 
 x1 = x("Robin")
 x2 = x("Smith")
-x1 | x2
-
+print("Or-ing:", x1 | x2)
