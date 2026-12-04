@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+""" Run the Flask development server. """
 
 # Main program to display bookmark results via web using Flask
 
@@ -6,7 +7,7 @@ import sqlite3
 from flask import Flask, render_template
 
 app = Flask(__name__)
-sql_topic = "py"
+SQL_TOPIC = "py"
 
 @app.route('/')
 def index():
@@ -17,7 +18,7 @@ def index():
     c = sqlite3.connect("bookmarks.db")
     cur = c.cursor()
     query_string = \
-        f"select text,url from bookmark where topic_id = '{sql_topic}' order by lower(text)"
+        f"select text,url from bookmark where topic_id = '{SQL_TOPIC}' order by lower(text)"
     print(query_string)
     sql_query_results = cur.execute(query_string)
 
@@ -26,7 +27,4 @@ def index():
     return render_template('results.html', results=sql_query_results)
 
 if __name__ == '__main__':
-    # Run the Flask development server.
     app.run(debug=True)
-
-
