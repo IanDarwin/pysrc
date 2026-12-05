@@ -1,11 +1,11 @@
 
 # A simple function definition.
 
-def foo(x):
+def fool(x):
 	return str(x)
 
-print(foo(123.45))
+print(fool(123.45))
 
-print(foo(123))
+print(fool(123))
 
-print(foo("A string"))
+print(fool("A string"))
