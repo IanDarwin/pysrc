@@ -1,5 +1,10 @@
 [project]
 name = "pysrc"
+authors = [
+    {name = "Ian Darwin", email = "ian@darwinsys.com"}
+]
+description = "Samples of Python code."
+readme = "README.adoc"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = []
